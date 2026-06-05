@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora · 3D Backdraft</title>
+  <meta name="theme-color" content="#4d1d93" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="index.html">←</a>
+    <div class="brand">
+      <img src="logo-3d-backdraft.png" alt="3D Backdraft" />
+      <div>
+        <strong>Calculadora</strong>
+        <span>3D Backdraft</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero small">
+      <p class="eyebrow">Herramienta simple</p>
+      <h1>Calculadora rápida</h1>
+      <p class="intro">Usala para estimar precios, costos o cantidades.</p>
+    </section>
+
+    <section class="calculator-card">
+      <label>
+        Costo base
+        <input id="cost" type="number" min="0" step="0.01" placeholder="Ej: 1500" />
+      </label>
+
+      <label>
+        Margen / ganancia (%)
+        <input id="margin" type="number" min="0" step="1" placeholder="Ej: 50" />
+      </label>
+
+      <label>
+        Cantidad
+        <input id="qty" type="number" min="1" step="1" value="1" />
+      </label>
+
+      <button class="primary full" id="calcBtn">Calcular</button>
+
+      <div class="result" id="result">
+        Completá los valores para calcular.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const money = (n) => Number(n || 0).toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const cost = Number(document.getElementById('cost').value || 0);
+      const margin = Number(document.getElementById('margin').value || 0);
+      const qty = Number(document.getElementById('qty').value || 1);
+      const unit = cost * (1 + margin / 100);
+      const total = unit * qty;
+
+      document.getElementById('result').innerHTML = `
+        <strong>Precio unitario sugerido: ${money(unit)}</strong>
+        <span>Total por ${qty} unidad/es: ${money(total)}</span>
+      `;
+    });
+  </script>
+</body>
+</html>
