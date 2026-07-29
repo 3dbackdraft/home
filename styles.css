@@ -188,3 +188,35 @@ footer {
   .tool-card { min-height: 170px; grid-template-columns: 1fr; align-items: start; }
   .pill { justify-self: start; }
 }
+
+@media (min-width: 1100px) {
+  main,
+  footer {
+    max-width: 1480px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tool-card {
+    min-height: 270px;
+    padding: 17px;
+    align-content: start;
+  }
+
+  .tool-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    font-size: 27px;
+  }
+
+  .tool-content h2 {
+    font-size: 19px;
+  }
+
+  .tool-content p {
+    font-size: 14px;
+  }
+}
